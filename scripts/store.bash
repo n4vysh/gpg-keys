@@ -19,12 +19,6 @@ gpg() {
 			"$@"
 }
 
-fpr=$(
-	gpg -q --with-colons --fingerprint "$id" |
-		awk -F: '$1 == "fpr" {print $10;}' |
-		head -n 1
-)
-
 eval "$(op signin)"
 
 title='GPG keys'
