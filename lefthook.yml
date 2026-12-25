@@ -1,44 +1,57 @@
+min_version: 2.3.3
+glob_matcher: doublestar
 pre-commit:
   parallel: true
-  commands:
-    # global
-    editorconfig-checker:
-      file_types: [text]
-      run: editorconfig-checker {staged_files}
-    typos:
-      file_types: [text]
-      run: typos {staged_files}
-    ls-lint:
-      file_types: [text]
-      run: ls-lint {staged_files}
-    # YAML
-    yamlfmt:
-      glob: "*.{yaml,yml}"
-      run: yamlfmt {staged_files}
-      stage_fixed: true
-    yamllint:
-      glob: "*.{yaml,yml}"
-      run: yamllint {staged_files}
-    # shell
-    shfmt:
-      glob: "*.{sh,bash}"
-      run: shfmt -w {staged_files}
-      stage_fixed: true
-    shellcheck:
-      glob: "*.{sh,bash}"
-      run: shellcheck {staged_files}
-    # markdown
-    rumdl-format:
-      glob: "*.md"
-      run: rumdl fmt --check {staged_files}
-    rumdl-check:
-      glob: "*.md"
-      run: rumdl check {staged_files}
-    # toml
-    tombi-format:
-      glob: "*.toml"
-      run: tombi format {staged_files}
-      stage_fixed: true
-    tombi-lint:
-      glob: "*.toml"
-      run: tombi lint {staged_files}
+  jobs:
+    - name: all
+      group:
+        parallel: true
+        jobs:
+          - name: editorconfig-checker
+            file_types: [text]
+            run: editorconfig-checker {staged_files}
+          - name: typos
+            file_types: [text]
+            run: typos {staged_files}
+          - name: ls-lint
+            file_types: [text]
+            run: ls-lint {staged_files}
+    - name: yaml
+      glob: "**/*.{yaml,yml}"
+      group:
+        parallel: true
+        jobs:
+          - name: yamlfmt
+            run: yamlfmt -lint {staged_files}
+          - name: yamllint
+            run: yamllint {staged_files}
+    - name: shell
+      glob: "**/*.{sh,bash}"
+      group:
+        parallel: true
+        jobs:
+          - name: shfmt
+            run: shfmt -d {staged_files}
+          - name: shellcheck
+            run: shellcheck {staged_files}
+    - name: markdown
+      glob: "**/*.md"
+      group:
+        parallel: true
+        jobs:
+          - name: rumdl-format
+            run: rumdl fmt --check {staged_files}
+          - name: rumdl-check
+            run: rumdl check {staged_files}
+    - name: toml
+      glob: "**/*.toml"
+      group:
+        jobs:
+          - name: tombi
+            group:
+              parallel: true
+              jobs:
+                - name: format
+                  run: tombi format --check {staged_files}
+                - name: lint
+                  run: tombi lint {staged_files}
