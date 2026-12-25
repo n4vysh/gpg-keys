@@ -1,18 +1,54 @@
 min_version = "2026.12.16"
 
+[settings]
+minimum_release_age = "3d"
+
 [tools]
+# General
 editorconfig-checker = "4.1.0"
-gh = "2.108.0"
-lefthook = "2.3.3"
-ls-lint = "2.3.2"
-rumdl = "0.4.3"
-prettier = "3.10.3"
-shellcheck = "0.12.0"
-shfmt = "3.15.0"
-tombi = "1.12.2"
 typos = "1.53.0"
+ls-lint = "2.3.2"
+"pypi:pre-commit-hooks" = "6.0.0"
+
+# Markdown
+rumdl = "0.4.3"
+lychee = "0.24.2"
+
+# JSON
+prettier = "3.10.3"
+
+# YAML
 yamlfmt = "0.21.0"
 yamllint = "1.38.0"
+
+# TOML
+tombi = "1.12.2"
+
+# Shell scripts
+shfmt = "3.15.0"
+shellharden = "4.3.2"
+shellcheck = "0.12.0"
+
+# Git
+gh = "2.108.0"
+lefthook = "2.3.3"
+"npm:@commitlint/cli" = "21.3.0"
+
+# Security
+gitleaks = "8.30.1"
+
+# language runtime
+## node
+##   used by:
+##     - prettier
+##     - commitlint
+node = "26.15.1"
+## python + uv
+##   used by:
+##     - yamllint
+##     - pre-commit-hooks
+python = "3.15.3"
+uv = "0.14.0"
 
 [env]
 DO_NOT_TRACK = "1"
