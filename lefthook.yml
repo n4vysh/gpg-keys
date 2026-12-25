@@ -28,13 +28,12 @@ pre-commit:
       glob: "*.{sh,bash}"
       run: shellcheck {staged_files}
     # markdown
-    prettier-markdown:
+    rumdl-format:
       glob: "*.md"
-      run: prettier -w {staged_files}
-      stage_fixed: true
-    markdownlint:
+      run: rumdl fmt --check {staged_files}
+    rumdl-check:
       glob: "*.md"
-      run: markdownlint-cli2 {staged_files}
+      run: rumdl check {staged_files}
     # toml
     taplo-fmt:
       glob: "*.toml"

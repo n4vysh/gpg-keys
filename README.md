@@ -310,6 +310,8 @@ mise run import-secret-keys
 mise run edit-key
 ```
 
+<!-- rumdl-disable MD013 -->
+
 ```txt
 gpg> list
 gpg> key # primary key
@@ -331,6 +333,8 @@ Is this correct? (y/N) y
 ...
 gpg> save
 ```
+
+<!-- rumdl-enable MD013 -->
 
 Store 1Password vault after extend the expiration date.
 
