@@ -236,7 +236,7 @@ gpg: KEYTOCARD failed: Unusable secret key
 ### Set GPG signing key in Git
 
 ```bash
-git config --global user.signingkey $(mise run -q get-keyid sign)
+git config --global user.signingkey "$(mise run -q get-keyid --type sign)"
 ```
 
 ### Register GPG public key to GitHub

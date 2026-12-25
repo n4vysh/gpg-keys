@@ -55,7 +55,11 @@ gpg --import \
 
 [tasks.get-keyid]
 description = 'Get key id of GPG'
-run = './scripts/get-keyid.bash {{vars.gpg_id}} {{arg(name="type")}}'
+usage = '''
+flag "--type <type>" help="Key type" required=#true
+'''
+run = './scripts/get-keyid.bash {{vars.gpg_id}} "${usage_type?}"'
+
 
 [tasks.edit-card]
 description = 'Edit GPG card'
