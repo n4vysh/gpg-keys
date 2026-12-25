@@ -35,10 +35,10 @@ pre-commit:
       glob: "*.md"
       run: rumdl check {staged_files}
     # toml
-    taplo-fmt:
+    tombi-format:
       glob: "*.toml"
-      run: taplo fmt {staged_files}
+      run: tombi format {staged_files}
       stage_fixed: true
-    taplo-lint:
+    tombi-lint:
       glob: "*.toml"
-      run: taplo lint {staged_files}
+      run: tombi lint {staged_files}

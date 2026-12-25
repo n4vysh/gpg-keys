@@ -1,42 +1,42 @@
-min_version = '2026.12.16'
+min_version = "2026.12.16"
 
 [tools]
 editorconfig-checker = "4.1.0"
-gh = '2.108.0'
+gh = "2.108.0"
 lefthook = "2.3.3"
 ls-lint = "2.3.2"
 rumdl = "0.4.3"
 prettier = "3.10.3"
 shellcheck = "0.12.0"
 shfmt = "3.15.0"
-taplo = "0.10.0"
+tombi = "1.12.2"
 typos = "1.53.0"
 yamlfmt = "0.21.0"
 yamllint = "1.38.0"
 
 [env]
-DO_NOT_TRACK = '1'
+DO_NOT_TRACK = "1"
 
 [vars]
-gpg_id = 'n4vysh'
+gpg_id = "n4vysh"
 
 [tasks.list]
-description = 'List GPG keys'
+description = "List GPG keys"
 run = [
-  'gpg --list-keys {{vars.gpg_id}}',
-  'gpg --list-secret-keys --keyid-format=long {{vars.gpg_id}}',
+  "gpg --list-keys {{vars.gpg_id}}",
+  "gpg --list-secret-keys --keyid-format=long {{vars.gpg_id}}",
 ]
 
 [tasks.generate]
-description = 'Generate GPG keys'
-run = './scripts/generate.bash {{vars.gpg_id}}'
+description = "Generate GPG keys"
+run = "./scripts/generate.bash {{vars.gpg_id}}"
 
 [tasks.store]
-description = 'Store GPG keys'
-run = './scripts/store.bash {{vars.gpg_id}}'
+description = "Store GPG keys"
+run = "./scripts/store.bash {{vars.gpg_id}}"
 
 [tasks.import]
-description = 'Import all keys of GPG'
+description = "Import all keys of GPG"
 run = '''
 gpg --import \
   ~/Downloads/gpg_public_key.asc \
@@ -46,7 +46,7 @@ gpg --import \
 '''
 
 [tasks.import-secret-keys]
-description = 'Import secret keys of GPG'
+description = "Import secret keys of GPG"
 run = '''
 gpg --import \
   ~/Downloads/gpg_private_primary_key.asc \
@@ -54,33 +54,32 @@ gpg --import \
 '''
 
 [tasks.get-keyid]
-description = 'Get key id of GPG'
+description = "Get key id of GPG"
 usage = '''
 flag "--type <type>" help="Key type" required=#true
 '''
 run = './scripts/get-keyid.bash {{vars.gpg_id}} "${usage_type?}"'
 
-
 [tasks.edit-card]
-description = 'Edit GPG card'
-run = 'gpg --edit-card'
+description = "Edit GPG card"
+run = "gpg --edit-card"
 
 [tasks.edit-key]
-description = 'Edit GPG key'
+description = "Edit GPG key"
 run = 'gpg --edit-key "{{vars.gpg_id}}"'
 
 [tasks.export]
-description = 'Export GPG keys'
+description = "Export GPG keys"
 run = 'gpg --export "{{vars.gpg_id}}"'
 
 [tasks.export-armor]
-description = 'Export armored output of GPG keys'
+description = "Export armored output of GPG keys"
 run = 'gpg --armor --export "{{vars.gpg_id}}"'
 
 [tasks.export-ssh-key]
-description = 'Export SSH public key from GPG key'
+description = "Export SSH public key from GPG key"
 run = 'gpg --export-ssh-key "{{vars.gpg_id}}"'
 
 [tasks.delete]
-description = 'Delete GPG keys'
+description = "Delete GPG keys"
 run = './scripts/delete.bash "{{vars.gpg_id}}"'
