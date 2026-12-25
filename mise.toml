@@ -79,6 +79,10 @@ run = 'gpg --export "{{vars.gpg_id}}"'
 description = 'Export armored output of GPG keys'
 run = 'gpg --armor --export "{{vars.gpg_id}}"'
 
+[tasks.export-ssh-key]
+description = 'Export SSH public key from GPG key'
+run = 'gpg --export-ssh-key "{{vars.gpg_id}}"'
+
 [tasks.delete]
 description = 'Delete GPG keys'
 run = './scripts/delete.bash "{{vars.gpg_id}}"'

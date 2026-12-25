@@ -245,6 +245,18 @@ git config --global user.signingkey $(mise run -q get-keyid sign)
 gh gpg-key add <(mise run -q export-armor)
 ```
 
+### Export SSH public key
+
+```bash
+mise run -q export-ssh-key >~/.ssh/id_ed25519.pub
+```
+
+### Register SSH public key to GitHub
+
+```bash
+gh ssh-key add <(mise run -q export-ssh-key)
+```
+
 ### Cleanup
 
 **After setup and unplug security key**, remove the revocation certificate
